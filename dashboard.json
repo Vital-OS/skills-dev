@@ -1,15 +1,15 @@
 {
  "evidence": {
-  "generated_at": "2026-11-29T13:45:36+00:00",
-  "repo": "nimmsel23/skills-dev",
+  "generated_at": "2026-11-30T16:05:43+00:00",
+  "repo": "Vital-OS/skills-dev",
   "meta": {
    "name": "skills-dev",
    "description": "Calisthenics-Skills als Standalone-Mini-App (VitalOS)",
-   "html_url": "https://github.com/nimmsel23/skills-dev",
-   "pushed_at": "2026-11-28T13:35:27Z",
+   "html_url": "https://github.com/Vital-OS/skills-dev",
+   "pushed_at": "2026-11-29T14:10:20Z",
    "default_branch": "master",
    "visibility": "public",
-   "pages_url": "https://nimmsel23.github.io/skills-dev/"
+   "pages_url": "https://vital-os.github.io/skills-dev/"
   },
   "package": {
    "name": "skills",
@@ -152,12 +152,8 @@
   ],
   "activity": [
    {
-    "day": "2026-11-09",
-    "n": 9
-   },
-   {
     "day": "2026-11-10",
-    "n": 11
+    "n": 0
    },
    {
     "day": "2026-11-11",
@@ -234,17 +230,31 @@
    {
     "day": "2026-11-29",
     "n": 0
+   },
+   {
+    "day": "2026-11-30",
+    "n": 0
    }
   ],
   "workflows": [
+   {
+    "name": "Auto-Promote dev -> master (Check (Skills))",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T15:43:50Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46453669705",
+    "sha": "244558d"
+   },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-29T13:11:41Z",
-    "url": "https://github.com/nimmsel23/skills-dev/actions/runs/46266160081",
+    "created_at": "2026-11-30T13:21:38Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46427599788",
     "sha": "244558d"
    },
    {
@@ -253,8 +263,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-29T10:58:34Z",
-    "url": "https://github.com/nimmsel23/skills-dev/actions/runs/46254909295",
+    "created_at": "2026-11-30T10:36:11Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46401546424",
     "sha": "244558d"
    },
    {
@@ -263,18 +273,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-29T08:45:16Z",
-    "url": "https://github.com/nimmsel23/skills-dev/actions/runs/46244089709",
-    "sha": "244558d"
-   },
-   {
-    "name": "Auto-Promote dev -> master (Check (Skills))",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T07:31:00Z",
-    "url": "https://github.com/nimmsel23/skills-dev/actions/runs/46238355482",
+    "created_at": "2026-11-30T08:19:05Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46380646574",
     "sha": "244558d"
    },
    {
@@ -283,9 +283,39 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-26T14:14:58Z",
-    "url": "https://github.com/nimmsel23/skills-dev/actions/runs/45837076320",
+    "created_at": "2026-11-29T14:10:53Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46271394822",
     "sha": "244558d"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "migration/vitalos-org-engine-cutover",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-11-29T14:10:28Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46271354926",
+    "sha": "3872784"
+   },
+   {
+    "name": "Gemini CI Agent",
+    "branch": "migration/vitalos-org-engine-cutover",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T14:10:28Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46271354901",
+    "sha": "3872784"
+   },
+   {
+    "name": "Check (Skills)",
+    "branch": "migration/vitalos-org-engine-cutover",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T14:10:28Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46271354838",
+    "sha": "3872784"
    },
    {
     "name": "Live Deploy (Skills master)",
@@ -294,7 +324,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-11-26T14:14:53Z",
-    "url": "https://github.com/nimmsel23/skills-dev/actions/runs/45837064674",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/45837064674",
     "sha": "244558d"
    },
    {
@@ -304,7 +334,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-11-26T14:14:05Z",
-    "url": "https://github.com/nimmsel23/skills-dev/actions/runs/45836924648",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/45836924648",
     "sha": "244558d"
    },
    {
@@ -314,7 +344,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-11-26T14:14:05Z",
-    "url": "https://github.com/nimmsel23/skills-dev/actions/runs/45836924480",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/45836924480",
     "sha": "244558d"
    }
   ],
@@ -325,7 +355,7 @@
     "created_at": "2026-11-15T06:36:33Z",
     "updated_at": "2026-11-21T21:59:28Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/skills-dev/issues/24",
+    "url": "https://github.com/Vital-OS/skills-dev/issues/24",
     "author": "nimmdaniel"
    },
    {
@@ -334,11 +364,24 @@
     "created_at": "2026-11-12T13:15:48Z",
     "updated_at": "2026-11-12T13:15:48Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/skills-dev/issues/23",
+    "url": "https://github.com/Vital-OS/skills-dev/issues/23",
     "author": "nimmsel23"
    }
   ],
-  "pulls": [],
+  "pulls": [
+   {
+    "number": 30,
+    "title": "Cutover: dashboard engine in vitalos-org",
+    "created_at": "2026-11-29T14:10:24Z",
+    "updated_at": "2026-11-29T14:10:24Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/skills-dev/pull/30",
+    "author": "nimmsel23",
+    "head": "migration/vitalos-org-engine-cutover",
+    "base": "master",
+    "draft": true
+   }
+  ],
   "live_sites": [
    "https://vos-skills.web.app"
   ]
