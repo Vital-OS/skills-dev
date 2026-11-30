@@ -1,21 +1,21 @@
 # AGENTS.md — Skills
 
-**Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur `vitalos/prod`. CI-Spine: Check → automerge-pr → automerge → Deploy (CI.md §1).
+**Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur `vitalos/prod`. CI-Spine: Check auf PR und `master` → Org-Bot mergt → Live-Deploy.
 
 <!-- release-weg:start -->
 ## Release-Weg und Branches (Skills)
 
-Stand 2026-11-09. Ausführlich: `~/vitalos/docs/DEPLOYMENT.md`.
+Stand 2026-11-30. Entscheid: `nimmsel23/vos` `org/DECISIONS/2026-11-30-trunk-based-dev-repos.md` (vos#187).
 
-**dev → master** (+ Shell-Pin auf `origin/master`)
+**`master` ist der einzige Hauptbranch.** PRs gehen direkt gegen `master`. Shell-Pin bleibt `origin/master`.
 
 | Branch | Rolle | Lokal |
 |---|---|---|
-| `dev` | Edits und Previews (Preview-Channel `dev`, PR-Channel je PR) | ja — dieser Klon steht fest auf `dev` |
-| `master` | **Standalone-Prod** (Hosting-Target `skills` = vos-skills.web.app); deployt nur per CI (`Live Deploy (Skills master)`) | nein, lokal nicht nötig |
+| `master` | **Standalone-Prod** (Hosting-Target `skills` = vos-skills.web.app). Check auf jedem Push, Live-Deploy nur per CI (`Live Deploy (Skills master)`) | ja |
+| `codex/` `vibe/` `claude/` `research/` `orch/` | Agenten-Arbeit, PR gegen `master`. Preview: 24h-PR-Kanal | ja |
 | `vitalos` | **Legacy** (darf remote noch existieren) — kein Pin-Ziel mehr | nicht für Shell nutzen |
 
-- Release (automatisch): `dev` committen und pushen. Nach grünem Check promotet `automerge.yml` nach `master` und startet den Live-Deploy. Direkte Pushes auf `master` vermeiden; Hotfixes über `dev`.
+- Release: PR gegen `master`. Nach grünem Check mergt der Org-Bot. Der vorhandene Branch `dev` bleibt liegen und ist kein Arbeitsbranch.
 - Shell: `vos-release` / `vos-ship` pinnt `origin/master` (detached im `*-app`) und bumpt den Meta-Pointer → `deploy-shell.yml`. Vorher `vos-overview`.
 - `.gitmodules` im Meta-Repo: `branch = master`. Kein Auto-Vorspulen eines App-Branches `vitalos` mehr.
 - Parallel-Branches/Worktrees nur mit Owner-Ausnahme.

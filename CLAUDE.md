@@ -41,7 +41,7 @@ Runner bleibt lokal; ein Stufenindex allein bedeutet keine Meisterschaft.
 
 ## Integration und Release (Stand 2026-11-11)
 
-- Entwicklung: `~/dev/skills-dev`, Branch `dev`. Standalone-Prod: `master` (CI Auto-Promote + Live Deploy).
+- Entwicklung: `~/dev/skills-dev`, PRs gegen `master`. Standalone-Prod: `master` (Check auf Push, Live-Deploy).
 - Fitness bindet Skills **nicht** mehr als verschachteltes Git-Submodule `Skills/` ein.
   Auflösung: Nachbar-Checkout `skills-app`/`skills-dev` über `vite-miniapp-submodules.mjs`
   (`src/views/Skills` → Repo-Wurzel; Alias `@vos-skills/`). Keine UI-Dateien nach Fitness kopieren.

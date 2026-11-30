@@ -1,7 +1,7 @@
 # Standalone-Prod Skills: Push auf master deployt live (nur CI) — aus dem MASTER-Checkout des eigenen Repos,
 # OHNE das Meta-Repo vitalos (gleiches Muster wie fitness-dev/deploy-master.yml). Skills hat keine Nachbar-Repos
 # und keine Submodule; Install mit eigenem Lockfile (standalone, ohne Workspace).
-# Auslöser: push auf master und workflow_dispatch (automerge.yml) -> baut und deployt live (nur master).
+# Auslöser: push auf master und workflow_dispatch -> baut und deployt live (nur master).
 # Push auf `ci-test/**` -> reiner Build-Test, KEIN Deploy.
 # Shell-Pin im Meta-Repo bleibt bewusst: Pointer-Bump via vos-release/vos-ship, kein Auto-Push auf einen vitalos-Branch.
 
@@ -48,7 +48,7 @@ jobs:
             --jq '[.workflow_runs[]|select(.head_sha==env.SHA)]|sort_by(.run_number)|last|if .==null then "none" elif .status!="completed" then "pending" else (.conclusion // "none") end')
           echo "Check (Skills) fuer $SHA: $res"
           if [ "$res" != "success" ]; then
-            echo "::error::Check (Skills) fuer $SHA ist '$res' -> kein Live-Deploy. Erst auf dev gruen machen; Auto-Promote zieht dann nach."
+            echo "::error::Check (Skills) fuer $SHA ist '$res' -> kein Live-Deploy. Check muss auf diesem Commit gruen sein."
             exit 1
           fi
 
@@ -62,7 +62,7 @@ jobs:
       - name: Checkout shared 6Pack source
         uses: actions/checkout@v4
         with:
-          repository: nimmsel23/6pack-dev
+          repository: Vital-OS/6pack-dev
           ref: master
           path: skills-dev/.sixpack-dependency
           persist-credentials: false
