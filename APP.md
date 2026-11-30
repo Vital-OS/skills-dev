@@ -192,3 +192,10 @@ Die Karte (`design` leer oder `classic`) ist die leise Standardoberfläche:
 neutrale Flächen, ein Akzent, gleiche Abstände, große Tippflächen. Hell und
 dunkel folgen `prefers-color-scheme`. In der Shell erbt die Karte das
 umgebende Theme, ohne `documentElement` anzufassen. Designs A/B/C bleiben.
+
+## 2026-12-01 — Classic zeigt die Stufe
+
+Dieselbe Karte, klarer gesetzt. Liste, Detail und Runner führen mit der
+aktuellen Stufe und dem EXP-Balken. Ein Satz am Mindestziel, der Bonus und
+die Schwelle bei 100 % stehen an der Stufe, die gerade zählt. Die Wertung
+selbst ist unverändert. Hell, dunkel und ein geerbtes Shell-Theme bleiben.
