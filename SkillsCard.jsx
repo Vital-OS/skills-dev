@@ -244,11 +244,13 @@ function formatTarget(p) {
   return p.type === 'hold' ? `${p.sets}× ${p.seconds}s halten` : `${p.sets}× ${p.reps} Wdh`;
 }
 
-function expRule(stage, mastered) {
+function expRule(stage, { mastered, last }) {
   const goal = stageGoal(stage);
   const share = Math.round(goal.base * 10) / 10;
   const rule = `Ein Satz mit mindestens ${goal.target} ${goal.unit} bringt ${share} %. Darunter anteilig, darüber Bonus bis +50 %.`;
-  return mastered ? `${rule} Diese letzte Stufe ist voll.` : `${rule} Bei 100 % geht die nächste Stufe auf.`;
+  if (mastered) return `${rule} Diese letzte Stufe ist voll.`;
+  if (last) return `${rule} Bei 100 % ist der Skill gemeistert.`;
+  return `${rule} Bei 100 % geht die nächste Stufe auf.`;
 }
 
 const RPE_OPTIONS = [
@@ -278,7 +280,14 @@ function WorkoutRunner({ skill, stage, resumeState, onFinish, onExit }) {
     };
   }, [runner]);
   const { blocks, phase, log, rpe, startedAt, bi: blockIndex, si: setIndex } = runner;
-  const view = runnerView(runner, progressStore.getSnapshot().progress?.[skill.id]?.exp || 0);
+  const entry = progressStore.getSnapshot().progress?.[skill.id] || {};
+  const frontier = entry.stage ?? 0;
+  const mastered = entry.mastered === true;
+  // Only the frontier stage earns EXP. An earlier, already open stage must not move that meter.
+  const scores = !mastered && frontier === stage;
+  const standing = mastered ? 100 : Math.min(100, Math.round(entry.exp || 0));
+  const view = runnerView(runner, scores ? (entry.exp || 0) : 0);
+  const lastStage = stage === skill.progressions.length - 1;
   const block = runner.p, nextBlock = blocks[blockIndex + 1];
   const skipRest = () => runner.skip();
   const skipBlock = () => runner.skipBlock();
@@ -357,13 +366,27 @@ function WorkoutRunner({ skill, stage, resumeState, onFinish, onExit }) {
             </>
           )}
           <div className="skills-live-exp" role="group" aria-label="EXP">
-            <div className="skills-exp-top">
-              <span>Diese Einheit +{view.exp.session} %</span>
-              <span>Stufe {view.exp.after} %</span>
-            </div>
-            <div className="skills-exp-track" aria-hidden="true">
-              <div className="skills-exp-fill" style={{ width: `${view.exp.after}%` }} />
-            </div>
+            {scores ? (
+              <>
+                <div className="skills-exp-top">
+                  <span>Diese Einheit +{view.exp.session} %</span>
+                  <span>Stufe {view.exp.after} %</span>
+                </div>
+                <div className="skills-exp-track" aria-hidden="true">
+                  <div className="skills-exp-fill" style={{ width: `${view.exp.after}%` }} />
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="skills-exp-top">
+                  <span>{mastered ? 'Skill gemeistert' : 'Diese Stufe ist frei'}</span>
+                  <span>{mastered ? '100 %' : `Stufe ${frontier + 1} bleibt ${standing} %`}</span>
+                </div>
+                <div className="skills-exp-track" aria-hidden="true">
+                  <div className="skills-exp-fill" style={{ width: `${standing}%` }} />
+                </div>
+              </>
+            )}
           </div>
         </>
       )}
@@ -380,6 +403,9 @@ function WorkoutRunner({ skill, stage, resumeState, onFinish, onExit }) {
           onSave={saveWorkout}
           metTarget={metTarget}
           exp={view.exp}
+          scores={scores}
+          lastStage={lastStage}
+          mastered={mastered}
         />
       )}
 
@@ -397,7 +423,7 @@ function WorkoutRunner({ skill, stage, resumeState, onFinish, onExit }) {
   );
 }
 
-function SessionSummary({ blocks, log, startedAt, durationSeconds, partial, rpe, onSetRpe, onSave, metTarget, exp }) {
+function SessionSummary({ blocks, log, startedAt, durationSeconds, partial, rpe, onSetRpe, onSave, metTarget, exp, scores, lastStage, mastered }) {
   const totalSeconds = durationSeconds ?? Math.round((Date.now() - startedAt) / 1000);
   const sumType = type => blocks.reduce((sum, b, i) => sum + (b.type === type ? log[i].reduce((s, v) => s + v, 0) : 0), 0);
 
@@ -410,14 +436,17 @@ function SessionSummary({ blocks, log, startedAt, durationSeconds, partial, rpe,
           Gesamtzeit {formatSeconds(totalSeconds)} · {sumType('hold')} Sek. Haltearbeit · {sumType('reps')} Wiederholungen
         </div>
         {metTarget && <div className="skills-chip">Zielwerte erreicht</div>}
-        {exp && (
+        {exp && scores && (
           <div className="skills-exp-result" role="group" aria-label="EXP">
             <div className="skills-exp-result-value">+{exp.session} %</div>
-            <div className="skills-hint">EXP dieser Einheit · Stand {exp.after} %{exp.after >= 100 ? ' · nächste Stufe wird freigeschaltet' : ''}</div>
+            <div className="skills-hint">EXP dieser Einheit · Stand {exp.after} %{exp.after >= 100 ? (lastStage ? ' · Skill wird gemeistert' : ' · nächste Stufe wird freigeschaltet') : ''}</div>
             <div className="skills-exp-track" aria-hidden="true">
               <div className="skills-exp-fill" style={{ width: `${Math.min(100, exp.after)}%` }} />
             </div>
           </div>
+        )}
+        {exp && !scores && (
+          <div className="skills-hint">{mastered ? 'Der Skill ist gemeistert. Diese Einheit ändert die Stufe nicht.' : 'Diese Stufe ist frei. Die Einheit zählt nicht auf die aktuelle EXP.'}</div>
         )}
       </div>
       <div>
@@ -704,7 +733,7 @@ function SkillDetailScreen({ skill, stage: frontier, mastered, exp, history, hol
                 <div className="skills-exp-track" aria-hidden="true">
                   <div className="skills-exp-fill" style={{ width: `${expPercent}%` }} />
                 </div>
-                <p className="skills-hint">{expRule(frontierInfo, mastered)}</p>
+                <p className="skills-hint">{expRule(frontierInfo, { mastered, last: !next })}</p>
               </div>
             ) : (
               <p className="skills-note">
