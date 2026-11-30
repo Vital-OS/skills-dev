@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-11-30T16:05:43+00:00",
+  "generated_at": "2026-11-30T23:41:51+00:00",
   "repo": "Vital-OS/skills-dev",
   "meta": {
    "name": "skills-dev",
    "description": "Calisthenics-Skills als Standalone-Mini-App (VitalOS)",
    "html_url": "https://github.com/Vital-OS/skills-dev",
-   "pushed_at": "2026-11-29T14:10:20Z",
+   "pushed_at": "2026-11-30T23:41:30Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/skills-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 0,
+   "dev_behind": 1,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "244558d 2026-11-26T15:13:42+01:00",
-   "master_head": "244558d 2026-11-26T15:13:42+01:00"
+   "master_head": "f2d6c39 2026-11-30T23:41:27Z"
   },
   "work": {
    "branch": "master",
-   "sha": "244558d3e7daac1e130edaac526398fe61d5d24b"
+   "sha": "f2d6c399e8cd3517921a43cd8d5aa7a841a90f5c"
   },
   "commits": [
+   {
+    "sha": "f2d6c39",
+    "date": "2026-11-30T23:41:27Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "ci: Trunk auf master, Org-Bot-Vorlage und Vital-OS-Pfade (#31)"
+   },
    {
     "sha": "244558d",
     "date": "2026-11-26T15:13:42+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-11-16T11:33:36Z",
     "author": "Cursor Agent",
     "subject": "dashboard: Check und Dashboard auf dev starten"
-   },
-   {
-    "sha": "cd57f7e",
-    "date": "2026-11-16T11:26:47Z",
-    "author": "Cursor Agent",
-    "subject": "dashboard: master-Push baut ebenfalls dev"
    }
   ],
   "activity": [
@@ -233,19 +233,149 @@
    },
    {
     "day": "2026-11-30",
-    "n": 0
+    "n": 1
    }
   ],
   "workflows": [
    {
-    "name": "Auto-Promote dev -> master (Check (Skills))",
+    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "schedule",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-11-30T23:41:37Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46538858884",
+    "sha": "f2d6c39"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/trunk-based",
+    "event": "pull_request_target",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-30T15:43:50Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46453669705",
+    "created_at": "2026-11-30T23:41:35Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46538853220",
+    "sha": "5b29321"
+   },
+   {
+    "name": "Preview (vos-skills)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-11-30T23:41:31Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46538845149",
+    "sha": "f2d6c39"
+   },
+   {
+    "name": "Live Deploy (Skills master)",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-30T23:41:31Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46538845052",
+    "sha": "f2d6c39"
+   },
+   {
+    "name": "Check (Skills)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-11-30T23:41:31Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46538845040",
+    "sha": "f2d6c39"
+   },
+   {
+    "name": "PR-AutoMerge (Dependabot -> dev)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-11-30T23:29:18Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46537039506",
     "sha": "244558d"
+   },
+   {
+    "name": "Auto-Promote dev -> master (Check (Skills))",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-11-30T23:29:18Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46537039455",
+    "sha": "244558d"
+   },
+   {
+    "name": "Gemini CI Agent",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T23:29:18Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46537039287",
+    "sha": "244558d"
+   },
+   {
+    "name": "Check (Skills)",
+    "branch": "cursor/classic-design-951a",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T23:28:45Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46536963078",
+    "sha": "bff8621"
+   },
+   {
+    "name": "Gemini CI Agent",
+    "branch": "cursor/classic-design-951a",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T23:28:44Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46536959893",
+    "sha": "bff8621"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "cursor/classic-design-951a",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T23:28:44Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46536959872",
+    "sha": "bff8621"
+   },
+   {
+    "name": "Check (Skills)",
+    "branch": "codex/trunk-based",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T22:08:12Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46523967357",
+    "sha": "5b29321"
+   },
+   {
+    "name": "Preview (vos-skills)",
+    "branch": "codex/trunk-based",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T22:08:12Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46523966780",
+    "sha": "5b29321"
+   },
+   {
+    "name": "Gemini CI Agent",
+    "branch": "codex/trunk-based",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T22:08:10Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46523961793",
+    "sha": "5b29321"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -255,36 +385,6 @@
     "conclusion": "success",
     "created_at": "2026-11-30T13:21:38Z",
     "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46427599788",
-    "sha": "244558d"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T10:36:11Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46401546424",
-    "sha": "244558d"
-   },
-   {
-    "name": "PR-AutoMerge (Dependabot -> dev)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T08:19:05Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46380646574",
-    "sha": "244558d"
-   },
-   {
-    "name": "Gemini CI Agent",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T14:10:53Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46271394822",
     "sha": "244558d"
    },
    {
@@ -316,36 +416,6 @@
     "created_at": "2026-11-29T14:10:28Z",
     "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46271354838",
     "sha": "3872784"
-   },
-   {
-    "name": "Live Deploy (Skills master)",
-    "branch": "master",
-    "event": "workflow_dispatch",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-26T14:14:53Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/45837064674",
-    "sha": "244558d"
-   },
-   {
-    "name": "Preview (vos-skills)",
-    "branch": "dev",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-26T14:14:05Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/45836924648",
-    "sha": "244558d"
-   },
-   {
-    "name": "Check (Skills)",
-    "branch": "dev",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-26T14:14:05Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/45836924480",
-    "sha": "244558d"
    }
   ],
   "issues": [
@@ -370,6 +440,18 @@
   ],
   "pulls": [
    {
+    "number": 32,
+    "title": "Classic-Karte: Stufe und EXP nach vorn",
+    "created_at": "2026-11-30T23:23:07Z",
+    "updated_at": "2026-11-30T23:28:41Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/skills-dev/pull/32",
+    "author": "nimmsel23",
+    "head": "cursor/classic-design-951a",
+    "base": "master",
+    "draft": false
+   },
+   {
     "number": 30,
     "title": "Cutover: dashboard engine in vitalos-org",
     "created_at": "2026-11-29T14:10:24Z",
@@ -387,8 +469,15 @@
   ]
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "ci:Live Deploy (Skills master):master",
+    "text": "„Live Deploy (Skills master)“ auf master ist rot (failure, f2d6c39)",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46538845052"
+   }
+  ],
   "ai": null,
   "ai_at": null
  }
