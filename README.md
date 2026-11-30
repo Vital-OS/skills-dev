@@ -42,7 +42,7 @@ Details und Abnahmegrenzen: [docs/EXERCISE-VIDEOS.md](docs/EXERCISE-VIDEOS.md).
 Prüfen: `node scripts/test-exercise-videos.mjs`, anschließend `pnpm run build`.
 Integration: Fitness mappt `src/views/Skills` auf den Sibling-Checkout
 (`skills-dev` / `skills-app`) — kein `Skills/`-Gitlink, kein `origin/fitness`.
-Entwicklungsquelle: `~/dev/skills-dev` Branch `dev`; Freigabe für Fitness und
+Entwicklungsquelle: `~/dev/skills-dev`, PRs gegen `master`; Freigabe für Fitness und
 Standalone ist `master`. Shell-Pin: `~/vitalos/skills-app` auf `origin/master`.
 Keine UI-Dateien nach Fitness kopieren.
 

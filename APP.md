@@ -35,7 +35,7 @@ Dialog geöffnet; dort zeigt die Shell alle App-Änderungen einmal gebündelt.
 - `pnpm run deploy` deployt das vorhandene `dist/` ohne Build.
 - Fitness nutzt den Sibling-Checkout (`skills-dev` lokal / `skills-app` in VitalOS)
   auf Branch `master`; Shell-Pin über `vos-release`/`vos-ship`.
-- Standalone-Release: `dev` → `master` (Auto-Promote). Branch `fitness` ist Legacy.
+- Standalone-Release: PR gegen `master`. Der Org-Bot mergt bei grünem Check. Branch `fitness` ist Legacy.
 
 ## Änderungsverlauf
 
@@ -185,6 +185,10 @@ Hintergrund am Container; Route läuft über `route` / `onRouteChange`. Abschlü
 tragen `runId` (= `sessionId`). Designs rufen `onWorkoutComplete`, wenn die Shell
 ihn übergibt, und senden dann kein zusätzliches `skills:workout-completed`.
 Vertrag: `README.md`. Tests: `tests/embed.test.mjs`.
+
+## 2026-11-30 — Trunk-basiert
+
+`master` ist der einzige Hauptbranch. PRs gehen direkt gegen `master`, der Check läuft auch auf dem Push nach `master`, der Org-Bot mergt bei Grün. Preview bleibt der PR-Kanal. Entscheid: vos `org/DECISIONS/2026-11-30-trunk-based-dev-repos.md` (vos#187).
 
 ## 2026-11-12 — Ruhiges Classic
 

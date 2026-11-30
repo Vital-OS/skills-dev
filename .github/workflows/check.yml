@@ -1,4 +1,5 @@
-# Check für Skills: Test + Build auf jedem PR/dev-Push, ohne Deploy und ohne Firebase-Secrets.
+# Check für Skills: Test + Build auf jedem PR gegen master und jedem Push auf master,
+# ohne Deploy und ohne Firebase-Secrets.
 #
 # Gleicher Aufbau wie deploy.yml (Preview vos-skills), aber ohne Pfadfilter und ohne Deploy
 # (Muster aus fitness-dev/check.yml). Es läuft nur der Video-Regressionstest wie im Preview;
@@ -10,9 +11,9 @@ name: Check (Skills)
 on:
   workflow_dispatch:
   push:
-    branches: [dev]
+    branches: [master]
   pull_request:
-    branches: [master, dev]
+    branches: [master]
 
 concurrency:
   group: check-${{ github.ref }}
@@ -28,10 +29,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Unquotiertes 07:00 ist in YAML 1.1 ein Integer; Dependabot lehnt das ab.
+      # Fehlende directories lassen die Update-Jobs scheitern.
+      - name: Dependabot-Config prüfen
+        run: |
+          python3 -c 'import yaml' 2>/dev/null || python3 -m pip install --disable-pip-version-check -q pyyaml || python3 -m pip install --disable-pip-version-check --break-system-packages -q pyyaml
+          python3 .github/scripts/check-dependabot.py
+
       - name: Checkout shared 6Pack source
         uses: actions/checkout@v4
         with:
-          repository: nimmsel23/6pack-dev
+          repository: Vital-OS/6pack-dev
           ref: master
           path: .sixpack-dependency
           persist-credentials: false
