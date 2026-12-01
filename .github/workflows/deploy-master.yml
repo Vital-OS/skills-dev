@@ -1,13 +1,21 @@
-# Standalone-Prod Skills: Push auf master deployt live (nur CI) — aus dem MASTER-Checkout des eigenen Repos,
-# OHNE das Meta-Repo vitalos (gleiches Muster wie fitness-dev/deploy-master.yml). Skills hat keine Nachbar-Repos
-# und keine Submodule; Install mit eigenem Lockfile (standalone, ohne Workspace).
-# Auslöser: push auf master und workflow_dispatch -> baut und deployt live (nur master).
-# Push auf `ci-test/**` -> reiner Build-Test, KEIN Deploy.
+# Standalone-Prod Skills: live nur nach gruenem Check (Skills) auf master — aus dem MASTER-Checkout
+# des eigenen Repos, OHNE das Meta-Repo vitalos. Skills hat keine Nachbar-Repos und keine Submodule;
+# Install mit eigenem Lockfile (standalone, ohne Workspace).
+# Auslöser:
+#   - workflow_run auf "Check (Skills)" (completed, Branch master) -> baut und deployt, nur bei conclusion success
+#   - workflow_dispatch -> baut; deployt nur auf master und nur wenn Check fuer diesen SHA schon success ist
+#   - push auf `ci-test/**` -> reiner Build-Test, KEIN Deploy
+# Kein push auf master: Check und Deploy starteten sonst parallel, der Gate sah "pending" und brach ab.
+# Der Workflow-Name bleibt "Live Deploy (Skills master)" (Dashboard, Org-Bot, CI-Heilung).
 # Shell-Pin im Meta-Repo bleibt bewusst: Pointer-Bump via vos-release/vos-ship, kein Auto-Push auf einen vitalos-Branch.
 
 name: Live Deploy (Skills master)
 
 'on':
+  workflow_run:
+    workflows: ["Check (Skills)"]
+    types: [completed]
+    branches: [master]
   workflow_dispatch:
     inputs:
       deploy:
@@ -16,10 +24,11 @@ name: Live Deploy (Skills master)
         default: true
   push:
     branches:
-      - master
       - 'ci-test/**'
 
 concurrency:
+  # workflow_run setzt github.ref auf den Default-Branch. Dieselbe Gruppe wie bisher serialisiert
+  # Live-Deploys; cancel-in-progress bleibt aus, damit ein aelterer Deploy nicht mitten im Firebase-Upload abbricht.
   group: live-skills-${{ github.ref }}
   cancel-in-progress: false
 
@@ -29,21 +38,48 @@ permissions:
 
 jobs:
   deploy:
+    # Roter, abgebrochener oder noch laufender Check startet keinen Job. Der Workflow-Lauf ist dann
+    # uebersprungen und nicht rot: CI-Heilung wiederholt nur failure/timed_out und wuerde einen
+    # absichtlich verweigerten Deploy sonst bis Versuch 3 erneut anstossen.
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'master' &&
+       (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      DO_DEPLOY: ${{ github.ref == 'refs/heads/master' && (github.event_name == 'push' || inputs.deploy) }}
+      DO_DEPLOY: ${{ (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'master' && (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' && inputs.deploy) }}
     steps:
-      # Gate: live nur, wenn Check (Skills) fuer GENAU diesen SHA gruen ist (auch bei direktem Push auf master,
-      # z. B. vos-ship). So geht ein roter Stand nie live, egal wie er auf master gelandet ist.
+      # workflow_run: der Abschluss von Check (Skills) ist das Gate (kein Status-Poll, der wieder
+      # "pending" sehen kann). workflow_dispatch: einmalige Abfrage, ein roter oder fehlender Check deployt nicht.
       - name: Gate - Check (Skills) gruen fuer diesen SHA
         if: env.DO_DEPLOY == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          SHA: ${{ github.sha }}
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
           REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          WR_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          WR_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          WR_EVENT: ${{ github.event.workflow_run.event }}
         run: |
           set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_run" ]; then
+            echo "Check (Skills) abgeschlossen: branch=${WR_BRANCH} event=${WR_EVENT} conclusion=${WR_CONCLUSION} sha=${SHA}"
+            if [ "$WR_CONCLUSION" != "success" ] || [ "$WR_BRANCH" != "master" ] || [ -z "$SHA" ]; then
+              echo "::error::Kein Live-Deploy: Check (Skills) ist nicht erfolgreich auf master (conclusion=${WR_CONCLUSION}, branch=${WR_BRANCH})."
+              exit 1
+            fi
+            case "$WR_EVENT" in
+              push|workflow_dispatch) ;;
+              *)
+                echo "::error::Kein Live-Deploy: Check lief als '${WR_EVENT}', nicht als push oder workflow_dispatch auf master."
+                exit 1
+                ;;
+            esac
+            exit 0
+          fi
           res=$(gh api "repos/$REPO/actions/workflows/check.yml/runs?head_sha=$SHA&per_page=20" \
             --jq '[.workflow_runs[]|select(.head_sha==env.SHA)]|sort_by(.run_number)|last|if .==null then "none" elif .status!="completed" then "pending" else (.conclusion // "none") end')
           echo "Check (Skills) fuer $SHA: $res"
@@ -55,6 +91,8 @@ jobs:
       - name: Checkout skills-dev
         uses: actions/checkout@v4
         with:
+          # workflow_run: GITHUB_SHA ist der Default-Branch, nicht der gepruefte Commit.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           path: skills-dev
           # Volle Historie: der Changelog liest bei workflow_dispatch `git log <parent>..HEAD`.
           fetch-depth: 0
