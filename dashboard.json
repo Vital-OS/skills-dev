@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-11-30T23:41:51+00:00",
+  "generated_at": "2026-12-01T12:13:07+00:00",
   "repo": "Vital-OS/skills-dev",
   "meta": {
    "name": "skills-dev",
    "description": "Calisthenics-Skills als Standalone-Mini-App (VitalOS)",
    "html_url": "https://github.com/Vital-OS/skills-dev",
-   "pushed_at": "2026-11-30T23:41:30Z",
+   "pushed_at": "2026-12-01T12:12:45Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/skills-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 1,
+   "dev_behind": 2,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "244558d 2026-11-26T15:13:42+01:00",
-   "master_head": "f2d6c39 2026-11-30T23:41:27Z"
+   "master_head": "4481d3f 2026-12-01T12:12:42Z"
   },
   "work": {
    "branch": "master",
-   "sha": "f2d6c399e8cd3517921a43cd8d5aa7a841a90f5c"
+   "sha": "4481d3fba7da0fb65dba942a5e2d2a900f41cc0e"
   },
   "commits": [
+   {
+    "sha": "4481d3f",
+    "date": "2026-12-01T12:12:42Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "ci: Live-Deploy erst nach gruenem Check auf master (#36)"
+   },
    {
     "sha": "f2d6c39",
     "date": "2026-11-30T23:41:27Z",
@@ -142,22 +148,12 @@
     "date": "2026-11-16T11:35:50Z",
     "author": "Cursor Agent",
     "subject": "dashboard: Check und Dashboard starten"
-   },
-   {
-    "sha": "6a68ccf",
-    "date": "2026-11-16T11:33:36Z",
-    "author": "Cursor Agent",
-    "subject": "dashboard: Check und Dashboard auf dev starten"
    }
   ],
   "activity": [
    {
-    "day": "2026-11-10",
-    "n": 0
-   },
-   {
     "day": "2026-11-11",
-    "n": 13
+    "n": 7
    },
    {
     "day": "2026-11-12",
@@ -234,18 +230,132 @@
    {
     "day": "2026-11-30",
     "n": 1
+   },
+   {
+    "day": "2026-12-01",
+    "n": 1
    }
   ],
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
+    "branch": "codex/ci-fix-skills-dev-deploy-gate",
+    "event": "pull_request_target",
     "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-11-30T23:41:37Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46538858884",
+    "conclusion": "success",
+    "created_at": "2026-12-01T12:12:50Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46643892954",
+    "sha": "54cd241"
+   },
+   {
+    "name": "Check (Skills)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-01T12:12:46Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46643881229",
+    "sha": "4481d3f"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T12:12:27Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46643829625",
     "sha": "f2d6c39"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T04:08:24Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46573573982",
+    "sha": "f2d6c39"
+   },
+   {
+    "name": "Check (Skills)",
+    "branch": "codex/ci-fix-skills-dev-deploy-gate",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T23:56:20Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46540961353",
+    "sha": "54cd241"
+   },
+   {
+    "name": "Preview (vos-skills)",
+    "branch": "codex/ci-fix-skills-dev-deploy-gate",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T23:56:20Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46540961194",
+    "sha": "54cd241"
+   },
+   {
+    "name": "Preview (vos-skills)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-d4d7dc674c",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T23:47:32Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46539716801",
+    "sha": "8045da9"
+   },
+   {
+    "name": "Check (Skills)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-d4d7dc674c",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T23:47:32Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46539716773",
+    "sha": "8045da9"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-d4d7dc674c",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T23:47:31Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46539714028",
+    "sha": "8045da9"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/github_actions/actions-f53d73353a",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "created_at": "2026-11-30T23:42:34Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46538994650",
+    "sha": "921b073"
+   },
+   {
+    "name": "Preview (vos-skills)",
+    "branch": "dependabot/github_actions/actions-f53d73353a",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T23:42:33Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46538991239",
+    "sha": "921b073"
+   },
+   {
+    "name": "Check (Skills)",
+    "branch": "dependabot/github_actions/actions-f53d73353a",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T23:42:33Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46538991218",
+    "sha": "921b073"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -261,8 +371,8 @@
     "name": "Preview (vos-skills)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-11-30T23:41:31Z",
     "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46538845149",
     "sha": "f2d6c39"
@@ -272,19 +382,9 @@
     "branch": "master",
     "event": "push",
     "status": "completed",
-    "conclusion": "failure",
+    "conclusion": "success",
     "created_at": "2026-11-30T23:41:31Z",
     "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46538845052",
-    "sha": "f2d6c39"
-   },
-   {
-    "name": "Check (Skills)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-11-30T23:41:31Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46538845040",
     "sha": "f2d6c39"
    },
    {
@@ -378,16 +478,6 @@
     "sha": "5b29321"
    },
    {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T13:21:38Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46427599788",
-    "sha": "244558d"
-   },
-   {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "migration/vitalos-org-engine-cutover",
     "event": "pull_request_target",
@@ -420,6 +510,17 @@
   ],
   "issues": [
    {
+    "number": 33,
+    "title": "Dashboard-Lage: rot",
+    "created_at": "2026-11-30T23:41:56Z",
+    "updated_at": "2026-11-30T23:41:56Z",
+    "labels": [
+     "dashboard"
+    ],
+    "url": "https://github.com/Vital-OS/skills-dev/issues/33",
+    "author": "github-actions[bot]"
+   },
+   {
     "number": 24,
     "title": "[fitness] Check + Live Deploy rot: sixpackData.generated.js fehlt; roter Stand wurde promotet",
     "created_at": "2026-11-15T06:36:33Z",
@@ -439,6 +540,36 @@
    }
   ],
   "pulls": [
+   {
+    "number": 35,
+    "title": "deps: bump the minor-and-patch group with 12 updates",
+    "created_at": "2026-11-30T23:47:24Z",
+    "updated_at": "2026-11-30T23:47:29Z",
+    "labels": [
+     "dependencies",
+     "javascript"
+    ],
+    "url": "https://github.com/Vital-OS/skills-dev/pull/35",
+    "author": "dependabot[bot]",
+    "head": "dependabot/npm_and_yarn/minor-and-patch-d4d7dc674c",
+    "base": "master",
+    "draft": false
+   },
+   {
+    "number": 34,
+    "title": "ci: bump the actions group with 4 updates",
+    "created_at": "2026-11-30T23:42:27Z",
+    "updated_at": "2026-11-30T23:42:32Z",
+    "labels": [
+     "dependencies",
+     "github_actions"
+    ],
+    "url": "https://github.com/Vital-OS/skills-dev/pull/34",
+    "author": "dependabot[bot]",
+    "head": "dependabot/github_actions/actions-f53d73353a",
+    "base": "master",
+    "draft": false
+   },
    {
     "number": 32,
     "title": "Classic-Karte: Stufe und EXP nach vorn",
@@ -469,15 +600,8 @@
   ]
  },
  "assessment": {
-  "status": "red",
-  "signals": [
-   {
-    "level": "red",
-    "key": "ci:Live Deploy (Skills master):master",
-    "text": "„Live Deploy (Skills master)“ auf master ist rot (failure, f2d6c39)",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46538845052"
-   }
-  ],
+  "status": "green",
+  "signals": [],
   "ai": null,
   "ai_at": null
  }
