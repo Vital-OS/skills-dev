@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-03T21:07:53+00:00",
+  "generated_at": "2026-12-03T22:19:38+00:00",
   "repo": "Vital-OS/skills-dev",
   "meta": {
    "name": "skills-dev",
    "description": "Calisthenics-Skills als Standalone-Mini-App (VitalOS)",
    "html_url": "https://github.com/Vital-OS/skills-dev",
-   "pushed_at": "2026-12-03T21:07:06Z",
+   "pushed_at": "2026-12-03T22:19:20Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/skills-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 6,
+   "dev_behind": 7,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "244558d 2026-11-26T15:13:42+01:00",
-   "master_head": "0766d9c 2026-12-03T21:07:02Z"
+   "master_head": "c22761f 2026-12-03T22:19:18Z"
   },
   "work": {
    "branch": "master",
-   "sha": "0766d9c4ca44ef3e32b6b863c42c1a3f22e26661"
+   "sha": "c22761f30d9b92d9c626586140912cdf2f423292"
   },
   "commits": [
+   {
+    "sha": "c22761f",
+    "date": "2026-12-03T22:19:18Z",
+    "author": "nimmsel23",
+    "subject": "ci(org-bot): Rate-Limit-Ausnahme auch für den Vercel-Status ohne Projektnamen (#41)"
+   },
    {
     "sha": "0766d9c",
     "date": "2026-12-03T21:07:02Z",
@@ -142,12 +148,6 @@
     "date": "2026-11-23T19:11:58+01:00",
     "author": "nimmsel23",
     "subject": "ci(dashboard): Board baut master, Push-Trigger master (Daniel 23.11.)"
-   },
-   {
-    "sha": "35b00da",
-    "date": "2026-11-21T19:31:17+01:00",
-    "author": "Alpha",
-    "subject": "portal: App-Links neu erzeugt (vos-portal)"
    }
   ],
   "activity": [
@@ -233,19 +233,69 @@
    },
    {
     "day": "2026-12-03",
-    "n": 3
+    "n": 4
    }
   ],
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/org-bot-vercel-scope",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-03T22:19:25Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47216121793",
+    "sha": "213c432"
+   },
+   {
+    "name": "Check (Skills)",
     "branch": "master",
-    "event": "workflow_run",
+    "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-03T21:07:49Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47203317546",
+    "created_at": "2026-12-03T22:19:22Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47216112172",
+    "sha": "c22761f"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-03T22:19:14Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47216088453",
     "sha": "0766d9c"
+   },
+   {
+    "name": "Check (Skills)",
+    "branch": "codex/org-bot-vercel-scope",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-03T22:18:42Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47215994517",
+    "sha": "213c432"
+   },
+   {
+    "name": "Check (Skills)",
+    "branch": "dependabot/github_actions/actions-f53d73353a",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-03T22:09:58Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47214454213",
+    "sha": "276c76c"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/github_actions/actions-f53d73353a",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-03T22:09:56Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47214447749",
+    "sha": "276c76c"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -256,16 +306,6 @@
     "created_at": "2026-12-03T21:07:11Z",
     "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47203204170",
     "sha": "1490f66"
-   },
-   {
-    "name": "Check (Skills)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-03T21:07:07Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47203191080",
-    "sha": "0766d9c"
    },
    {
     "name": "Check (Skills)",
@@ -366,26 +406,6 @@
     "created_at": "2026-12-01T12:21:58Z",
     "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46645398683",
     "sha": "d602a5b"
-   },
-   {
-    "name": "Check (Skills)",
-    "branch": "dependabot/github_actions/actions-f53d73353a",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T12:14:47Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46644212615",
-    "sha": "b240936"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/github_actions/actions-f53d73353a",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T12:14:46Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46644208768",
-    "sha": "b240936"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -526,36 +546,6 @@
     "created_at": "2026-11-30T23:28:44Z",
     "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46536959872",
     "sha": "bff8621"
-   },
-   {
-    "name": "Check (Skills)",
-    "branch": "codex/trunk-based",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T22:08:12Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46523967357",
-    "sha": "5b29321"
-   },
-   {
-    "name": "Preview (vos-skills)",
-    "branch": "codex/trunk-based",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T22:08:12Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46523966780",
-    "sha": "5b29321"
-   },
-   {
-    "name": "Gemini CI Agent",
-    "branch": "codex/trunk-based",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T22:08:10Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46523961793",
-    "sha": "5b29321"
    }
   ],
   "issues": [
@@ -585,7 +575,7 @@
     "number": 34,
     "title": "ci: bump the actions group across 1 directory with 4 updates",
     "created_at": "2026-11-30T23:42:27Z",
-    "updated_at": "2026-12-01T12:14:43Z",
+    "updated_at": "2026-12-03T22:09:52Z",
     "labels": [
      "dependencies",
      "github_actions"
