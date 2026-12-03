@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-03T20:47:57+00:00",
+  "generated_at": "2026-12-03T21:07:00+00:00",
   "repo": "Vital-OS/skills-dev",
   "meta": {
    "name": "skills-dev",
    "description": "Calisthenics-Skills als Standalone-Mini-App (VitalOS)",
    "html_url": "https://github.com/Vital-OS/skills-dev",
-   "pushed_at": "2026-12-03T20:47:48Z",
+   "pushed_at": "2026-12-03T21:06:42Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/skills-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 4,
+   "dev_behind": 5,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "244558d 2026-11-26T15:13:42+01:00",
-   "master_head": "57c59ee 2026-12-03T20:47:36Z"
+   "master_head": "c4b65fa 2026-12-03T22:06:40+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "57c59ee9b23698d0723336e46b918412f7e04b0a"
+   "sha": "c4b65faa3b99ec39645607efd0ae7608f96e440d"
   },
   "commits": [
+   {
+    "sha": "c4b65fa",
+    "date": "2026-12-03T22:06:40+01:00",
+    "author": "nimmsel23",
+    "subject": "ci(org-bot): Dependabot minor/patch automatisch mergen (#39)"
+   },
    {
     "sha": "57c59ee",
     "date": "2026-12-03T20:47:36Z",
@@ -142,12 +148,6 @@
     "date": "2026-11-18T08:56:20+01:00",
     "author": "vitalos-org-bot[bot]",
     "subject": "docs: Core-Skills-Stand (Skills + 6Pack) in TODO/NEXT nachgetragen (#28)"
-   },
-   {
-    "sha": "c03b55a",
-    "date": "2026-11-18T08:05:27+01:00",
-    "author": "nimmsel23",
-    "subject": "docs: Core-Skills-Stand (Skills + 6Pack) in TODO/NEXT nachgetragen (#29)"
    }
   ],
   "activity": [
@@ -233,16 +233,36 @@
    },
    {
     "day": "2026-12-03",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_dispatch",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-03T21:06:47Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47203129235",
+    "sha": "c4b65fa"
+   },
+   {
+    "name": "Check (Skills)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-03T21:06:44Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47203120502",
+    "sha": "c4b65fa"
+   },
+   {
     "name": "Check (Skills)",
     "branch": "codex/org-bot-dependabot",
     "event": "pull_request",
-    "status": "queued",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-03T20:47:54Z",
     "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47199765658",
     "sha": "f9ea190"
@@ -251,21 +271,11 @@
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/org-bot-dependabot",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-03T20:47:50Z",
     "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47199754158",
     "sha": "f9ea190"
-   },
-   {
-    "name": "Check (Skills)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-03T20:47:40Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47199724790",
-    "sha": "57c59ee"
    },
    {
     "name": ".github/workflows/org-bot.yml",
@@ -276,16 +286,6 @@
     "created_at": "2026-12-03T20:47:40Z",
     "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47199722509",
     "sha": "57c59ee"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-03T20:47:05Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47199623096",
-    "sha": "91ac9e6"
    },
    {
     "name": ".github/workflows/org-bot.yml",
@@ -560,6 +560,17 @@
   ],
   "issues": [
    {
+    "number": 40,
+    "title": "Dashboard-Lage: rot",
+    "created_at": "2026-12-03T20:48:02Z",
+    "updated_at": "2026-12-03T20:48:02Z",
+    "labels": [
+     "dashboard"
+    ],
+    "url": "https://github.com/Vital-OS/skills-dev/issues/40",
+    "author": "github-actions[bot]"
+   },
+   {
     "number": 24,
     "title": "[fitness] Check + Live Deploy rot: sixpackData.generated.js fehlt; roter Stand wurde promotet",
     "created_at": "2026-11-15T06:36:33Z",
@@ -570,18 +581,6 @@
    }
   ],
   "pulls": [
-   {
-    "number": 39,
-    "title": "ci(org-bot): Dependabot minor/patch automatisch mergen",
-    "created_at": "2026-12-03T20:47:50Z",
-    "updated_at": "2026-12-03T20:47:50Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/skills-dev/pull/39",
-    "author": "nimmsel23",
-    "head": "codex/org-bot-dependabot",
-    "base": "master",
-    "draft": false
-   },
    {
     "number": 35,
     "title": "deps: bump the minor-and-patch group across 1 directory with 12 updates",
