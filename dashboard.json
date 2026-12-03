@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-02T10:48:56+00:00",
+  "generated_at": "2026-12-03T04:18:11+00:00",
   "repo": "Vital-OS/skills-dev",
   "meta": {
    "name": "skills-dev",
    "description": "Calisthenics-Skills als Standalone-Mini-App (VitalOS)",
    "html_url": "https://github.com/Vital-OS/skills-dev",
-   "pushed_at": "2026-12-02T10:48:35Z",
+   "pushed_at": "2026-12-02T10:55:18Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/skills-dev/"
@@ -152,12 +152,8 @@
   ],
   "activity": [
    {
-    "day": "2026-11-12",
-    "n": 9
-   },
-   {
     "day": "2026-11-13",
-    "n": 4
+    "n": 1
    },
    {
     "day": "2026-11-14",
@@ -234,15 +230,49 @@
    {
     "day": "2026-12-02",
     "n": 1
+   },
+   {
+    "day": "2026-12-03",
+    "n": 0
    }
   ],
   "workflows": [
    {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-02T18:07:30Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46935736136",
+    "sha": "91ac9e6"
+   },
+   {
+    "name": "Check (Skills)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-d4d7dc674c",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-02T10:55:24Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46866045770",
+    "sha": "1490f66"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-d4d7dc674c",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-02T10:55:22Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46866040642",
+    "sha": "1490f66"
+   },
+   {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/ci-fix-skills-dev-deps",
     "event": "pull_request_target",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-02T10:48:42Z",
     "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46864924551",
     "sha": "d602a5b"
@@ -251,8 +281,8 @@
     "name": "Check (Skills)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-02T10:48:38Z",
     "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46864913694",
     "sha": "91ac9e6"
@@ -265,16 +295,6 @@
     "conclusion": "success",
     "created_at": "2026-12-02T10:48:18Z",
     "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46864859650",
-    "sha": "4481d3f"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T23:02:03Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46765821458",
     "sha": "4481d3f"
    },
    {
@@ -365,26 +385,6 @@
     "conclusion": "success",
     "created_at": "2026-11-30T23:47:32Z",
     "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46539716801",
-    "sha": "8045da9"
-   },
-   {
-    "name": "Check (Skills)",
-    "branch": "dependabot/npm_and_yarn/minor-and-patch-d4d7dc674c",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T23:47:32Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46539716773",
-    "sha": "8045da9"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/npm_and_yarn/minor-and-patch-d4d7dc674c",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T23:47:31Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46539714028",
     "sha": "8045da9"
    },
    {
@@ -541,9 +541,9 @@
   "pulls": [
    {
     "number": 35,
-    "title": "deps: bump the minor-and-patch group with 12 updates",
+    "title": "deps: bump the minor-and-patch group across 1 directory with 12 updates",
     "created_at": "2026-11-30T23:47:24Z",
-    "updated_at": "2026-11-30T23:47:29Z",
+    "updated_at": "2026-12-02T10:55:19Z",
     "labels": [
      "dependencies",
      "javascript"
