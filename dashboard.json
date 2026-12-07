@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-07T00:17:42+00:00",
+  "generated_at": "2026-12-07T07:04:08+00:00",
   "repo": "Vital-OS/skills-dev",
   "meta": {
    "name": "skills-dev",
    "description": "Calisthenics-Skills als Standalone-Mini-App (VitalOS)",
    "html_url": "https://github.com/Vital-OS/skills-dev",
-   "pushed_at": "2026-12-07T00:17:25Z",
+   "pushed_at": "2026-12-07T07:03:49Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/skills-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 8,
+   "dev_behind": 9,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "244558d 2026-11-26T15:13:42+01:00",
-   "master_head": "e54c86f 2026-12-07T00:17:23Z"
+   "master_head": "a04a6bf 2026-12-07T07:03:48Z"
   },
   "work": {
    "branch": "master",
-   "sha": "e54c86f3e5775d26444f5b7926831bbd86c72174"
+   "sha": "a04a6bfbd12c106721053ee0af69c73e63908cf0"
   },
   "commits": [
+   {
+    "sha": "a04a6bf",
+    "date": "2026-12-07T07:03:48Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "ci: veraltete Vite-Overrides entfernen, damit Dependabot das Lockfile ändern kann (#46)"
+   },
    {
     "sha": "e54c86f",
     "date": "2026-12-07T00:17:23Z",
@@ -142,12 +148,6 @@
     "date": "2026-11-23T22:22:29+01:00",
     "author": "Alpha",
     "subject": "Remove the extra Core Skills header"
-   },
-   {
-    "sha": "8e3154e",
-    "date": "2026-11-23T22:11:14+01:00",
-    "author": "Alpha",
-    "subject": "Refine Core Skills navigation and embedded app spacing"
    }
   ],
   "activity": [
@@ -233,10 +233,90 @@
    },
    {
     "day": "2026-12-07",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-fix-skills-dev-plugin-react",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-07T07:03:54Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47768794559",
+    "sha": "f646912"
+   },
+   {
+    "name": "Check (Skills)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-07T07:03:51Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47768787807",
+    "sha": "a04a6bf"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T07:03:37Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47768757601",
+    "sha": "e54c86f"
+   },
+   {
+    "name": "Check (Skills)",
+    "branch": "codex/ci-fix-skills-dev-plugin-react",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T07:03:13Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47768703660",
+    "sha": "f646912"
+   },
+   {
+    "name": "Check (Skills)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-f248b9f07c",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T06:52:28Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47767249459",
+    "sha": "0d2918f"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-f248b9f07c",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-07T06:52:27Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47767248127",
+    "sha": "0d2918f"
+   },
+   {
+    "name": "Check (Skills)",
+    "branch": "dependabot/github_actions/actions-f53d73353a",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T06:49:54Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47766895862",
+    "sha": "8243a72"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/github_actions/actions-f53d73353a",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-07T06:49:53Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47766893395",
+    "sha": "8243a72"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/ci-fix-skills-dev-dependabot-dashboard",
@@ -246,26 +326,6 @@
     "created_at": "2026-12-07T00:17:29Z",
     "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47721401908",
     "sha": "051075b"
-   },
-   {
-    "name": "Check (Skills)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-07T00:17:26Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47721396091",
-    "sha": "e54c86f"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T00:17:09Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47721364464",
-    "sha": "c22761f"
    },
    {
     "name": "Check (Skills)",
@@ -316,26 +376,6 @@
     "created_at": "2026-12-03T22:18:42Z",
     "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47215994517",
     "sha": "213c432"
-   },
-   {
-    "name": "Check (Skills)",
-    "branch": "dependabot/github_actions/actions-f53d73353a",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-03T22:09:58Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47214454213",
-    "sha": "276c76c"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/github_actions/actions-f53d73353a",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-03T22:09:56Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47214447749",
-    "sha": "276c76c"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -406,80 +446,53 @@
     "created_at": "2026-12-02T10:48:42Z",
     "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46864924551",
     "sha": "d602a5b"
-   },
-   {
-    "name": "Check (Skills)",
-    "branch": "migration/vitalos-org-engine-cutover",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T18:55:29Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46720378299",
-    "sha": "12abb7c"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "migration/vitalos-org-engine-cutover",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-01T18:55:28Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46720373908",
-    "sha": "12abb7c"
-   },
-   {
-    "name": "Check (Skills)",
-    "branch": "codex/ci-fix-skills-dev-deps",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T12:21:58Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46645398683",
-    "sha": "d602a5b"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-skills-dev-deploy-gate",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T12:12:50Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46643892954",
-    "sha": "54cd241"
-   },
-   {
-    "name": "Check (Skills)",
-    "branch": "codex/ci-fix-skills-dev-deploy-gate",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T23:56:20Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46540961353",
-    "sha": "54cd241"
-   },
-   {
-    "name": "Preview (vos-skills)",
-    "branch": "codex/ci-fix-skills-dev-deploy-gate",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T23:56:20Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46540961194",
-    "sha": "54cd241"
-   },
-   {
-    "name": "Preview (vos-skills)",
-    "branch": "dependabot/npm_and_yarn/minor-and-patch-d4d7dc674c",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T23:47:32Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/46539716801",
-    "sha": "8045da9"
    }
   ],
-  "issues": [],
-  "pulls": [],
+  "issues": [
+   {
+    "number": 43,
+    "title": "Dashboard-Lage: rot",
+    "created_at": "2026-12-07T00:17:47Z",
+    "updated_at": "2026-12-07T00:17:47Z",
+    "labels": [
+     "dashboard"
+    ],
+    "url": "https://github.com/Vital-OS/skills-dev/issues/43",
+    "author": "github-actions[bot]"
+   }
+  ],
+  "pulls": [
+   {
+    "number": 45,
+    "title": "deps: bump the minor-and-patch group with 8 updates",
+    "created_at": "2026-12-07T06:52:23Z",
+    "updated_at": "2026-12-07T06:52:24Z",
+    "labels": [
+     "dependencies",
+     "javascript"
+    ],
+    "url": "https://github.com/Vital-OS/skills-dev/pull/45",
+    "author": "dependabot[bot]",
+    "head": "dependabot/npm_and_yarn/minor-and-patch-f248b9f07c",
+    "base": "master",
+    "draft": false
+   },
+   {
+    "number": 44,
+    "title": "ci: bump the actions group with 4 updates",
+    "created_at": "2026-12-07T06:49:49Z",
+    "updated_at": "2026-12-07T06:49:50Z",
+    "labels": [
+     "dependencies",
+     "github_actions"
+    ],
+    "url": "https://github.com/Vital-OS/skills-dev/pull/44",
+    "author": "dependabot[bot]",
+    "head": "dependabot/github_actions/actions-f53d73353a",
+    "base": "master",
+    "draft": false
+   }
+  ],
   "live_sites": [
    "https://vos-skills.web.app"
   ],
