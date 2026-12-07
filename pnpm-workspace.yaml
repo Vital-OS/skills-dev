@@ -13,6 +13,14 @@ overrides:
   "@firebase/util": "^1.12.1"
   '@grpc/grpc-js@<1.13.6': '^1.14.6'
   "firebase-admin>@google-cloud/firestore": "9.4.1"
+  # Dependabot's `pnpm update <transitiv>@<version>` lässt das Lockfile stehen.
+  # tar: @capacitor/cli (auch 9.1.0) verlangt ^7.5.3; die Advisories sind erst
+  # ab 8.0.2 behoben. Die CLI ruft nur tar.extract({ file, cwd }) auf, das tar 8 behält.
+  # minimatch 11.0.10 liegt in glob@14 ^11.0.5, websocket-driver 0.8.3 in
+  # faye-websocket >=0.5.1. Die Selektoren heben nur die verwundbaren Bereiche.
+  "tar@<8.0.2": "8.0.2"
+  "minimatch@>=11.0.6 <=11.0.9": "11.0.10"
+  "websocket-driver@<0.8.3": "0.8.3"
 minimumReleaseAgeExclude:
   - vite@8.3.7
   - vite@8.3.6
