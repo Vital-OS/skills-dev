@@ -53,19 +53,19 @@ jobs:
     env:
       FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FITNESS_AOS || secrets.FIREBASE_SERVICE_ACCOUNT }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Checkout shared 6Pack source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: Vital-OS/6pack-dev
           ref: master
           path: .sixpack-dependency
           persist-credentials: false
 
-      - uses: pnpm/action-setup@v4   # Version aus package.json "packageManager"
+      - uses: pnpm/action-setup@v6   # Version aus package.json "packageManager"
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
 
