@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-09T18:24:37+00:00",
+  "generated_at": "2026-12-10T20:11:44+00:00",
   "repo": "Vital-OS/skills-dev",
   "meta": {
    "name": "skills-dev",
    "description": "Calisthenics-Skills als Standalone-Mini-App (VitalOS)",
    "html_url": "https://github.com/Vital-OS/skills-dev",
-   "pushed_at": "2026-12-08T15:54:22Z",
+   "pushed_at": "2026-12-09T18:24:44Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/skills-dev/"
@@ -152,10 +152,6 @@
   ],
   "activity": [
    {
-    "day": "2026-11-19",
-    "n": 0
-   },
-   {
     "day": "2026-11-20",
     "n": 0
    },
@@ -234,6 +230,10 @@
    {
     "day": "2026-12-09",
     "n": 0
+   },
+   {
+    "day": "2026-12-10",
+    "n": 0
    }
   ],
   "workflows": [
@@ -243,8 +243,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-09T05:53:27Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/48239453864",
+    "created_at": "2026-12-10T09:48:44Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/48518416071",
     "sha": "3f03131"
    },
    {
@@ -253,8 +253,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-09T04:40:30Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/48230245324",
+    "created_at": "2026-12-10T08:10:48Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/48502178322",
     "sha": "3f03131"
    },
    {
