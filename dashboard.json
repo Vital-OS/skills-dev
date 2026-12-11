@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-10T20:11:44+00:00",
+  "generated_at": "2026-12-11T21:24:04+00:00",
   "repo": "Vital-OS/skills-dev",
   "meta": {
    "name": "skills-dev",
    "description": "Calisthenics-Skills als Standalone-Mini-App (VitalOS)",
    "html_url": "https://github.com/Vital-OS/skills-dev",
-   "pushed_at": "2026-12-09T18:24:44Z",
+   "pushed_at": "2026-12-10T20:11:51Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/skills-dev/"
@@ -152,12 +152,8 @@
   ],
   "activity": [
    {
-    "day": "2026-11-20",
-    "n": 0
-   },
-   {
     "day": "2026-11-21",
-    "n": 1
+    "n": 0
    },
    {
     "day": "2026-11-22",
@@ -234,17 +230,21 @@
    {
     "day": "2026-12-10",
     "n": 0
+   },
+   {
+    "day": "2026-12-11",
+    "n": 0
    }
   ],
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "schedule",
+    "event": "workflow_run",
     "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-10T09:48:44Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/48518416071",
+    "conclusion": "skipped",
+    "created_at": "2026-12-11T21:06:54Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/48875820167",
     "sha": "3f03131"
    },
    {
@@ -253,8 +253,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-10T08:10:48Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/48502178322",
+    "created_at": "2026-12-11T17:57:15Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/48841927815",
     "sha": "3f03131"
    },
    {
@@ -385,16 +385,6 @@
     "conclusion": "startup_failure",
     "created_at": "2026-12-03T22:19:25Z",
     "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47216121793",
-    "sha": "213c432"
-   },
-   {
-    "name": "Check (Skills)",
-    "branch": "codex/org-bot-vercel-scope",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-03T22:18:42Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47215994517",
     "sha": "213c432"
    }
   ],
