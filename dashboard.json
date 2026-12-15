@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-15T07:54:47+00:00",
+  "generated_at": "2026-12-15T07:58:37+00:00",
   "repo": "Vital-OS/skills-dev",
   "meta": {
    "name": "skills-dev",
    "description": "Calisthenics-Skills als Standalone-Mini-App (VitalOS)",
    "html_url": "https://github.com/Vital-OS/skills-dev",
-   "pushed_at": "2026-12-15T07:54:24Z",
+   "pushed_at": "2026-12-15T07:58:14Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/skills-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 12,
+   "dev_behind": 13,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "244558d 2026-11-26T15:13:42+01:00",
-   "master_head": "b693ccd 2026-12-15T07:54:22Z"
+   "master_head": "a7373b3 2026-12-15T07:58:12Z"
   },
   "work": {
    "branch": "master",
-   "sha": "b693ccddfbc5b675b031f01ebdbd4d757ea5e4e9"
+   "sha": "a7373b3d961040bc7ca2b9570da6b979cc4ebc66"
   },
   "commits": [
+   {
+    "sha": "a7373b3",
+    "date": "2026-12-15T07:58:12Z",
+    "author": "nimmsel23",
+    "subject": "fix(ci): Dependabot-Startlauf zählt nicht als grüner Check (#52)"
+   },
    {
     "sha": "b693ccd",
     "date": "2026-12-15T07:54:22Z",
@@ -142,12 +148,6 @@
     "date": "2026-11-24T10:11:41+01:00",
     "author": "nimmsel23",
     "subject": "ci: Approval-Agent-Freigabe zählt als peer-ok (Daniel 24.11.2026 10:08)"
-   },
-   {
-    "sha": "736e81a",
-    "date": "2026-11-24T08:46:41+01:00",
-    "author": "nimmsel23",
-    "subject": "ci: Org-Bot/ci-heal mit zwei Zeitplan-Slots abseits der vollen Stunde + repository_dispatch"
    }
   ],
   "activity": [
@@ -233,10 +233,60 @@
    },
    {
     "day": "2026-12-15",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (Dependabot-PR)",
+    "branch": "codex/org-bot-dependabot-seen-check",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-15T07:58:19Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/49492821095",
+    "sha": "7707abb"
+   },
+   {
+    "name": "Check (Skills)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-15T07:58:16Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/49492814479",
+    "sha": "a7373b3"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-15T07:57:53Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/49492757438",
+    "sha": "b693ccd"
+   },
+   {
+    "name": "Check (Skills)",
+    "branch": "codex/org-bot-dependabot-seen-check",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-15T07:55:46Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/49492440676",
+    "sha": "7707abb"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/org-bot-dependabot-seen-check",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-15T07:55:34Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/49492412022",
+    "sha": "7707abb"
+   },
    {
     "name": "Org-Bot (Dependabot-PR)",
     "branch": "codex/org-bot-dependabot-startup-skills",
@@ -246,26 +296,6 @@
     "created_at": "2026-12-15T07:54:29Z",
     "url": "https://github.com/Vital-OS/skills-dev/actions/runs/49492240013",
     "sha": "f5d4aef"
-   },
-   {
-    "name": "Check (Skills)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-15T07:54:26Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/49492232310",
-    "sha": "b693ccd"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-15T07:54:11Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/49492193975",
-    "sha": "3f03131"
    },
    {
     "name": "Check (Skills)",
@@ -416,26 +446,6 @@
     "created_at": "2026-12-07T07:09:06Z",
     "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47769491429",
     "sha": "2711bbf"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-skills-dev-plugin-react",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-07T07:03:54Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47768794559",
-    "sha": "f646912"
-   },
-   {
-    "name": "Check (Skills)",
-    "branch": "codex/ci-fix-skills-dev-plugin-react",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T07:03:13Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/47768703660",
-    "sha": "f646912"
    }
   ],
   "issues": [],
