@@ -24,9 +24,9 @@
     "test:runner": "node tests/runner.test.mjs && node scripts/test-runner-integration.mjs"
   },
   "dependencies": {
-    "@capacitor/android": "^8.6.3",
+    "@capacitor/android": "^9.1.0",
     "@capacitor/app": "^8.1.2",
-    "@capacitor/core": "^8.6.3",
+    "@capacitor/core": "^9.1.0",
     "firebase": "^13.4.0",
     "lucide-react": "^1.84.0",
     "react": "^19.3.1",
