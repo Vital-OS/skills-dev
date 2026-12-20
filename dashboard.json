@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-19T10:18:07+00:00",
+  "generated_at": "2026-12-20T10:24:03+00:00",
   "repo": "Vital-OS/skills-dev",
   "meta": {
    "name": "skills-dev",
    "description": "Calisthenics-Skills als Standalone-Mini-App (VitalOS)",
    "html_url": "https://github.com/Vital-OS/skills-dev",
-   "pushed_at": "2026-12-18T10:47:46Z",
+   "pushed_at": "2026-12-19T10:18:13Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/skills-dev/"
@@ -152,10 +152,6 @@
   ],
   "activity": [
    {
-    "day": "2026-11-29",
-    "n": 0
-   },
-   {
     "day": "2026-11-30",
     "n": 1
    },
@@ -234,27 +230,31 @@
    {
     "day": "2026-12-19",
     "n": 0
+   },
+   {
+    "day": "2026-12-20",
+    "n": 0
    }
   ],
   "workflows": [
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-19T08:27:31Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/50465284060",
-    "sha": "a7373b3"
-   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-19T05:46:03Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/50450610034",
+    "created_at": "2026-12-20T08:18:49Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/50601057263",
+    "sha": "a7373b3"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-20T06:02:58Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/50589009449",
     "sha": "a7373b3"
    },
    {
@@ -487,7 +487,7 @@
    {
     "level": "yellow",
     "key": "pr:44",
-    "text": "PR #44 seit 12 Tagen offen: ci: bump the actions group across 1 directory with 4 updates",
+    "text": "PR #44 seit 13 Tagen offen: ci: bump the actions group across 1 directory with 4 updates",
     "url": "https://github.com/Vital-OS/skills-dev/pull/44"
    }
   ],
