@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-24T11:56:07+00:00",
+  "generated_at": "2026-12-25T11:47:37+00:00",
   "repo": "Vital-OS/skills-dev",
   "meta": {
    "name": "skills-dev",
    "description": "Calisthenics-Skills als Standalone-Mini-App (VitalOS)",
    "html_url": "https://github.com/Vital-OS/skills-dev",
-   "pushed_at": "2026-12-23T11:49:08Z",
+   "pushed_at": "2026-12-24T11:56:13Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/skills-dev/"
@@ -152,10 +152,6 @@
   ],
   "activity": [
    {
-    "day": "2026-12-04",
-    "n": 0
-   },
-   {
     "day": "2026-12-05",
     "n": 0
    },
@@ -234,6 +230,10 @@
    {
     "day": "2026-12-24",
     "n": 0
+   },
+   {
+    "day": "2026-12-25",
+    "n": 0
    }
   ],
   "workflows": [
@@ -243,8 +243,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-24T10:08:38Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/51562418936",
+    "created_at": "2026-12-25T10:11:30Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/51768429967",
     "sha": "a7373b3"
    },
    {
@@ -253,8 +253,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-24T08:57:22Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/51550420098",
+    "created_at": "2026-12-25T09:07:44Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/51760366590",
     "sha": "a7373b3"
    },
    {
@@ -377,13 +377,13 @@
    {
     "level": "yellow",
     "key": "pr:50",
-    "text": "PR #50 seit 10 Tagen offen: deps: bump @capacitor/cli from 8.6.3 to 9.1.0",
+    "text": "PR #50 seit 11 Tagen offen: deps: bump @capacitor/cli from 8.6.3 to 9.1.0",
     "url": "https://github.com/Vital-OS/skills-dev/pull/50"
    },
    {
     "level": "yellow",
     "key": "pr:49",
-    "text": "PR #49 seit 10 Tagen offen: deps: bump @capacitor/core and @capacitor/android",
+    "text": "PR #49 seit 11 Tagen offen: deps: bump @capacitor/core and @capacitor/android",
     "url": "https://github.com/Vital-OS/skills-dev/pull/49"
    }
   ],
