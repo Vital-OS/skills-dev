@@ -89,7 +89,7 @@ jobs:
           fi
 
       - name: Checkout skills-dev
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           # workflow_run: GITHUB_SHA ist der Default-Branch, nicht der gepruefte Commit.
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
@@ -98,18 +98,18 @@ jobs:
           fetch-depth: 0
 
       - name: Checkout shared 6Pack source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: Vital-OS/6pack-dev
           ref: master
           path: skills-dev/.sixpack-dependency
           persist-credentials: false
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 11.3.0
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
