@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-30T12:15:56+00:00",
+  "generated_at": "2026-12-31T12:42:38+00:00",
   "repo": "Vital-OS/skills-dev",
   "meta": {
    "name": "skills-dev",
    "description": "Calisthenics-Skills als Standalone-Mini-App (VitalOS)",
    "html_url": "https://github.com/Vital-OS/skills-dev",
-   "pushed_at": "2026-12-29T13:03:03Z",
+   "pushed_at": "2026-12-30T12:16:00Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/skills-dev/"
@@ -152,10 +152,6 @@
   ],
   "activity": [
    {
-    "day": "2026-12-10",
-    "n": 0
-   },
-   {
     "day": "2026-12-11",
     "n": 0
    },
@@ -234,6 +230,10 @@
    {
     "day": "2026-12-30",
     "n": 0
+   },
+   {
+    "day": "2026-12-31",
+    "n": 0
    }
   ],
   "workflows": [
@@ -243,8 +243,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-30T07:59:21Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/52707584366",
+    "created_at": "2026-12-31T11:11:46Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/52954128786",
     "sha": "a7373b3"
    },
    {
@@ -253,8 +253,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-30T07:05:38Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/52699992287",
+    "created_at": "2026-12-31T09:13:22Z",
+    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/52937625514",
     "sha": "a7373b3"
    },
    {
@@ -276,26 +276,6 @@
     "created_at": "2026-12-28T06:46:43Z",
     "url": "https://github.com/Vital-OS/skills-dev/actions/runs/52242192351",
     "sha": "541445f"
-   },
-   {
-    "name": "Org-Bot (Dependabot-PR)",
-    "branch": "dependabot/npm_and_yarn/minor-and-patch-6136b75d55",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-21T06:49:08Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/50745998614",
-    "sha": "2b0ae7f"
-   },
-   {
-    "name": "Check (Skills)",
-    "branch": "dependabot/npm_and_yarn/minor-and-patch-6136b75d55",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-21T06:49:07Z",
-    "url": "https://github.com/Vital-OS/skills-dev/actions/runs/50745997896",
-    "sha": "2b0ae7f"
    }
   ],
   "issues": [],
@@ -377,19 +357,19 @@
    {
     "level": "yellow",
     "key": "pr:54",
-    "text": "PR #54 seit 9 Tagen offen: deps: bump the minor-and-patch group across 1 directory with 8 updates",
+    "text": "PR #54 seit 10 Tagen offen: deps: bump the minor-and-patch group across 1 directory with 8 updates",
     "url": "https://github.com/Vital-OS/skills-dev/pull/54"
    },
    {
     "level": "yellow",
     "key": "pr:50",
-    "text": "PR #50 seit 16 Tagen offen: deps: bump @capacitor/cli from 8.6.3 to 9.1.0",
+    "text": "PR #50 seit 17 Tagen offen: deps: bump @capacitor/cli from 8.6.3 to 9.1.0",
     "url": "https://github.com/Vital-OS/skills-dev/pull/50"
    },
    {
     "level": "yellow",
     "key": "pr:49",
-    "text": "PR #49 seit 16 Tagen offen: deps: bump @capacitor/core and @capacitor/android",
+    "text": "PR #49 seit 17 Tagen offen: deps: bump @capacitor/core and @capacitor/android",
     "url": "https://github.com/Vital-OS/skills-dev/pull/49"
    }
   ],
